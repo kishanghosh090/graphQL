@@ -41,7 +41,15 @@ async function init() {
   });
   await server.start();
 
-  app.use("/graphql", expressMiddleware(server));
+  app.use(
+    "/graphql",
+    (req, res, next) => {
+      console.log(req.headers.authorization);
+
+      next();
+    },
+    expressMiddleware(server),
+  );
   app.listen(PORT, () => {
     console.log(`server is listing at PORT ${PORT}`);
   });
